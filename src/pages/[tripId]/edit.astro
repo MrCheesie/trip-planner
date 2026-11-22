@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TripEditor from '../../components/TripEditor';
+import { fetchTripForMeta, isSyncConfigured } from '../../lib/serverStore';
+import { formatDateTime } from '../../lib/compute';
+
+const { tripId = '' } = Astro.params;
+const sync = isSyncConfigured();
+
+// Server-render the trip so the tab title and link preview are real, and so the
+// island can paint straight away.
+const initialDoc = await fetchTripForMeta(tripId);
+
+const title = initialDoc ? `${initialDoc.title} — edit` : 'Trip';
+const description = initialDoc
+	? `Editing ${initialDoc.title}${initialDoc.destination ? ` in ${initialDoc.destination}` : ''} · ${formatDateTime(initialDoc.startsAt)}`
+	: 'Edit a trip plan.';
+---
+
+<Layout title={title} description={description} noindex>
+	<div class="page">
+		<TripEditor
+			client:load
+			tripId={tripId}
+			sync={sync}
+			initialDoc={initialDoc}
+		/>
+	</div>
+</Layout>

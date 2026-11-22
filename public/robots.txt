@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Trip pages carry their own noindex tag; the links are meant to be unlisted.

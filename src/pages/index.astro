@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NewTrip from '../components/NewTrip';
+import RecentTrips from '../components/RecentTrips';
+import { isSyncConfigured } from '../lib/serverStore';
+
+const sync = isSyncConfigured();
+
+const features = [
+	{
+		emoji: '🚗',
+		title: 'Sort out the cars',
+		body: 'Mark who is driving, how many spare seats they have, and the app fills the cars. Anyone left without a ride is called out.',
+		tone: 'sky',
+	},
+	{
+		emoji: '💸',
+		title: 'Split the cost',
+		body: 'Every stop has a cost. Add fuel and parking, and you get an even split plus the shortest list of who pays whom.',
+		tone: 'sun',
+	},
+	{
+		emoji: '🗳️',
+		title: 'Decide by poll',
+		body: 'Where to eat, which route, what time. Share the view link and everyone votes with their name. No accounts.',
+		tone: 'lilac',
+	},
+	{
+		emoji: '🕘',
+		title: 'A plan, not a spreadsheet',
+		body: 'Stop by stop: time, place, maps link, transport, cost and exactly who is there — even if someone joins halfway.',
+		tone: 'mint',
+	},
+];
+---
+
+<Layout title="Trip Planner">
+	<div class="page">
+		<section class="hero">
+			<span class="hero__eyebrow">
+				<span aria-hidden="true">✨</span> No accounts. No logins. Just a link.
+			</span>
+
+			<h1 class="hero__title">
+				Plan the outing.<br />
+				<em>Skip the group chat.</em>
+			</h1>
+
+			<p class="hero__lede">
+				One page for a small day out: who is coming, who is driving, what each stop
+				costs, and the poll that settles where you eat. Share one link and everyone
+				can see it — no sign-up, ever.
+			</p>
+
+			<div class="row-wrap" style="margin-top: 20px">
+				<a class="btn btn--primary" href="#new">Plan a trip →</a>
+				<a class="btn" href="#how">How it works</a>
+			</div>
+		</section>
+
+		<div class="two-col" style="margin-top: 30px; align-items: start">
+			<NewTrip client:load sync={sync} />
+			<RecentTrips client:load sync={sync} />
+		</div>
+
+		<section style="margin-top: 44px">
+			<h2 style="font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 6px">
+				Built for a one-day outing
+			</h2>
+			<p class="section-note" style="max-width: 60ch">
+				Not a tour operator. Not a booking engine. The four things a group actually
+				argues about.
+			</p>
+
+			<div
+				style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px"
+			>
+				{
+					features.map((feature) => (
+						<article class="card">
+							<div
+								class={`avatar`}
+								style={`background: var(--${feature.tone}-soft); width: 44px; height: 44px; flex-basis: 44px; font-size: 20px; border: none;`}
+								aria-hidden="true"
+							>
+								{feature.emoji}
+							</div>
+							<h3 style="margin-top: 12px; font-size: 1.05rem">{feature.title}</h3>
+							<p class="section-note" style="margin-top: 6px">
+								{feature.body}
+							</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section style="margin-top: 48px" id="how">
+			<div class="card">
+				<div class="card__head">
+					<div>
+						<h2 class="card__title" style="font-size: 1.4rem">How it works</h2>
+						<p class="card__hint">Three steps, about a minute.</p>
+					</div>
+				</div>
+
+				<ol
+					style="margin: 0; padding-left: 0; list-style: none; display: grid; gap: 14px"
+				>
+					<li class="row" style="align-items: flex-start; gap: 12px">
+						<span class="pill pill--coral">1</span>
+						<div>
+							<div class="item__title">Create the trip</div>
+							<p class="section-note">
+								Name it, pick a day. You land on the edit page with a link of its
+								own.
+							</p>
+						</div>
+					</li>
+					<li class="row" style="align-items: flex-start; gap: 12px">
+						<span class="pill pill--sky">2</span>
+						<div>
+							<div class="item__title">Fill in people, cars and the flow</div>
+							<p class="section-note">
+								Add names, mark the drivers, add stops with times and costs. It saves
+								as you type.
+							</p>
+						</div>
+					</li>
+					<li class="row" style="align-items: flex-start; gap: 12px">
+						<span class="pill pill--mint">3</span>
+						<div>
+							<div class="item__title">Share the view link</div>
+							<p class="section-note">
+								Everyone sees the plan, the countdown and the polls. They can vote
+								with their name — nothing to install.
+							</p>
+						</div>
+					</li>
+				</ol>
+			</div>
+		</section>
+
+		<section style="margin-top: 22px">
+			<div class="card card--flat">
+				<h2 class="card__title" style="font-size: 1.1rem">
+					A word on privacy
+				</h2>
+				<p class="section-note" style="margin-top: 6px">
+					Trips are protected by their link, not by a password. Treat the
+					<strong>/edit</strong> link like a key: anyone who has it can change the
+					trip. Share the <strong>/view</strong> link with the group instead. Nothing
+					is indexed by search engines.
+				</p>
+			</div>
+		</section>
+	</div>
+</Layout>

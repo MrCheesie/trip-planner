@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const stack = [
+	{ name: 'Astro', why: 'pages, routing, and server rendering' },
+	{ name: 'Preact', why: 'the interactive islands' },
+	{ name: 'Supabase', why: 'Postgres storage for every trip' },
+	{ name: 'Vercel', why: 'hosting' },
+	{ name: 'Bricolage Grotesque + Inter', why: 'the type' },
+];
+---
+
+<Layout title="Credits" description="Trip Planner was designed and built by Alris Dhanwani.">
+	<div class="page">
+		<section class="hero">
+			<span class="hero__eyebrow">
+				<span aria-hidden="true">✦</span> Credits
+			</span>
+
+			<h1 class="hero__title">
+				Made by<br />
+				<em>Alris Dhanwani</em>
+			</h1>
+
+			<p class="hero__lede">
+				Designed, built and maintained by Alris Dhanwani — a planner for small
+				outings with friends, where the only thing you have to remember is a link.
+			</p>
+
+			<div class="row-wrap" style="margin-top: 20px">
+				<a class="btn btn--primary" href="/">Plan a trip →</a>
+				<a class="btn" href="/#how">How it works</a>
+			</div>
+		</section>
+
+		<div class="two-col two-col--even" style="margin-top: 30px; align-items: start">
+			<article class="card">
+				<div class="row" style="gap: 14px">
+					<span
+						class="avatar"
+						style="width: 56px; height: 56px; flex-basis: 56px; font-size: 20px; background: var(--coral-soft); color: #a83214; border: none"
+						aria-hidden="true">AD</span
+					>
+					<div>
+						<h2 class="card__title">Alris Dhanwani</h2>
+						<p class="card__hint">Design and development</p>
+					</div>
+				</div>
+
+				<p class="section-note" style="margin-top: 16px">
+					Every part of this — the layout, the colours, the cost maths, the
+					car-filling logic — was put together by hand. No accounts, no
+					newsletters, no tracking.
+				</p>
+			</article>
+
+			<article class="card">
+				<h2 class="card__title" style="margin-bottom: 12px">Built with</h2>
+
+				<ul style="margin: 0; padding: 0; list-style: none; display: grid; gap: 10px">
+					{
+						stack.map((item) => (
+							<li class="row" style="gap: 10px; align-items: baseline">
+								<span class="pill pill--sun">{item.name}</span>
+								<span class="item__meta">{item.why}</span>
+							</li>
+						))
+					}
+				</ul>
+			</article>
+		</div>
+
+		<section style="margin-top: 22px">
+			<div class="card card--flat">
+				<p class="section-note">
+					Found a bug, or want something added? Ask Alris.
+				</p>
+			</div>
+		</section>
+	</div>
+</Layout>

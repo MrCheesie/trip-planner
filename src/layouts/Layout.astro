@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	/** Hide the marketing header/footer on trip pages. */
+	bare?: boolean;
+	/** Trip links are unlisted; keep them out of search engines. */
+	noindex?: boolean;
+}
+
+const {
+	title,
+	description = 'Plan a small outing with friends: who is coming, who is driving, what it costs, and what happens when.',
+	bare = false,
+	noindex = false,
+} = Astro.props;
+
+const siteName = 'Trip Planner';
+const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fffbf3" />
+		<meta name="color-scheme" content="light" />
+		{noindex ? <meta name="robots" content="noindex, nofollow" /> : null}
+
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta name="twitter:card" content="summary" />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/favicon.svg" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&display=swap"
+		/>
+
+		<title>{fullTitle}</title>
+	</head>
+	<body>
+		{
+			!bare && (
+				<header class="site-header">
+					<div class="page site-header__inner">
+						<a class="brand" href="/">
+							<span class="brand__mark" aria-hidden="true">✦</span>
+							{siteName}
+						</a>
+						<span class="spacer" />
+						<a class="btn btn--sm btn--ghost" href="/#new">New trip</a>
+					</div>
+				</header>
+			)
+		}
+
+		<main>
+			<slot />
+		</main>
+
+		{
+			!bare && (
+				<footer class="site-footer">
+					<div class="page site-footer__inner">
+						<span>
+							Built by <a href="/credits">Alris Dhanwani</a>
+						</span>
+						<a href="/credits">Credits</a>
+					</div>
+				</footer>
+			)
+		}
+	</body>
+</html>

@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TripViewer from '../../components/TripViewer';
+import { fetchTripForMeta, isSyncConfigured } from '../../lib/serverStore';
+import { formatDateTime, formatMoney, summariseMoney } from '../../lib/compute';
+
+const { tripId = '' } = Astro.params;
+const sync = isSyncConfigured();
+
+const initialDoc = await fetchTripForMeta(tripId);
+const money = initialDoc ? summariseMoney(initialDoc) : null;
+
+const title = initialDoc ? initialDoc.title : 'Trip';
+const description = initialDoc
+	? [
+			formatDateTime(initialDoc.startsAt),
+			initialDoc.destination,
+			`${initialDoc.people.length} ${initialDoc.people.length === 1 ? 'person' : 'people'}`,
+			money && money.total > 0 ? `${formatMoney(money.total, initialDoc.currency)} total` : null,
+		]
+			.filter(Boolean)
+			.join(' · ')
+	: 'A shared trip plan.';
+---
+
+<Layout title={title} description={description} noindex>
+	<div class="page">
+		<TripViewer
+			client:load
+			tripId={tripId}
+			sync={sync}
+			initialDoc={initialDoc}
+		/>
+	</div>
+</Layout>

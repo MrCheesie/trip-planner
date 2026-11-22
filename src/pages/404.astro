@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Page not found"
+	description="This page isn't on the map. Head back to the homepage and plan something instead."
+	noindex
+	bare
+>
+	<div class="lost" data-lost>
+		<div class="lost__frame">
+			<header class="lost__top">
+				<a class="brand" href="/">
+					<span class="brand__mark" aria-hidden="true">✦</span>
+					Trip Planner
+				</a>
+				<span class="lost__status">Error 404 · off the map</span>
+			</header>
+
+			<div class="lost__body">
+				<div class="lost__stage">
+					<h1 class="sr-only">404 — page not found</h1>
+
+					<div class="lost__digits" aria-hidden="true">
+						<span class="lost__digit">4</span>
+						<span class="lost__digit lost__digit--zero">
+							<svg class="lost__compass" viewBox="0 0 100 100" data-compass>
+								<circle cx="50" cy="50" r="47" fill="#fffdf8" stroke="#ece2d1" stroke-width="2" />
+								<circle
+									cx="50"
+									cy="50"
+									r="39"
+									fill="none"
+									stroke="#ece2d1"
+									stroke-width="1.5"
+									stroke-dasharray="2 6"
+								/>
+								<g stroke="#928aa4" stroke-width="1.6" stroke-linecap="round">
+									<line x1="50" y1="7" x2="50" y2="13"></line>
+									<line x1="50" y1="87" x2="50" y2="93"></line>
+									<line x1="7" y1="50" x2="13" y2="50"></line>
+									<line x1="87" y1="50" x2="93" y2="50"></line>
+								</g>
+								<g class="lost__needle" data-needle>
+									<path d="M50 15 L58 50 L50 58 L42 50 Z" fill="#ff5f3d"></path>
+									<path d="M50 85 L58 50 L50 42 L42 50 Z" fill="#211d2e"></path>
+									<circle cx="50" cy="50" r="4.5" fill="#211d2e" stroke="#fffdf8" stroke-width="1.5"
+									></circle>
+								</g>
+							</svg>
+						</span>
+						<span class="lost__digit">4</span>
+					</div>
+
+					<svg
+						class="lost__road"
+						viewBox="0 48 1000 142"
+						fill="none"
+						aria-hidden="true"
+						preserveAspectRatio="xMidYMid meet"
+					>
+						<path
+							id="lost-route"
+							d="M -40 168 C 120 168 150 86 290 86 C 430 86 440 168 580 168 C 720 168 740 86 880 86 C 950 86 990 104 1040 112"
+							stroke="#efe4d2"
+							stroke-width="13"
+							stroke-linecap="round"
+						></path>
+						<path
+							d="M -40 168 C 120 168 150 86 290 86 C 430 86 440 168 580 168 C 720 168 740 86 880 86 C 950 86 990 104 1040 112"
+							stroke="#c9b89c"
+							stroke-width="3"
+							stroke-linecap="round"
+							stroke-dasharray="2 14"
+						></path>
+
+						<g class="lost__pin" transform="translate(884 86)">
+							<path
+								d="M0 0 C-8 0 -14 -6 -14 -14 C-14 -24 -7 -31 0 -31 C7 -31 14 -24 14 -14 C14 -6 8 0 0 0 Z"
+								fill="#7c4dff"
+								stroke="#5c33d6"
+								stroke-width="1.5"
+							></path>
+							<circle cx="0" cy="-14" r="5" fill="#fffdf8"></circle>
+						</g>
+
+						<g class="lost__car">
+							<animateMotion
+								dur="16s"
+								repeatCount="indefinite"
+								rotate="auto"
+								keyPoints="0;1"
+								keyTimes="0;1"
+								calcMode="linear">
+								<mpath href="#lost-route"></mpath>
+							</animateMotion>
+							<ellipse cx="0" cy="14" rx="22" ry="4" fill="rgba(33, 29, 46, 0.12)"></ellipse>
+							<circle cx="-12" cy="8" r="5" fill="#211d2e"></circle>
+							<circle cx="13" cy="8" r="5" fill="#211d2e"></circle>
+							<path
+								d="M-12 -10 L-7 -18 L9 -18 L14 -10 Z"
+								fill="#ff5f3d"
+								stroke="#cf3f1c"
+								stroke-width="1.5"
+								stroke-linejoin="round"></path>
+							<rect
+								x="-22"
+								y="-10"
+								width="44"
+								height="18"
+								rx="7"
+								fill="#ff5f3d"
+								stroke="#cf3f1c"
+								stroke-width="1.5"></rect>
+							<path d="M-8 -11 L-5 -16 L7 -16 L10 -11 Z" fill="#dfeaff"></path>
+							<circle cx="20" cy="-2" r="2.2" fill="#fff3c4"></circle>
+						</g>
+					</svg>
+				</div>
+
+				<h2 class="lost__title">You've taken a <em>wrong turn</em>.</h2>
+				<p class="lost__lede">
+					This page isn't on the map. The link might be mistyped, or the trip was never
+					made.
+				</p>
+
+				<div class="lost__actions">
+					<a class="btn btn--primary" href="/">Back to the start →</a>
+					<a class="btn" href="/#new">Plan a trip</a>
+				</div>
+
+				<p class="lost__aside">
+					If someone sent you this link, ask them to send it again.
+				</p>
+			</div>
+
+			<footer class="lost__bottom">
+				<span>Trip Planner</span>
+				<a href="/credits">Built by Alris Dhanwani</a>
+			</footer>
+		</div>
+	</div>
+</Layout>
+
+<script>
+	const frame = document.querySelector<HTMLElement>('[data-lost]');
+	const compass = document.querySelector<SVGSVGElement>('[data-compass]');
+	const needle = document.querySelector<SVGGElement>('[data-needle]');
+
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+	if (frame && compass && needle && !reduceMotion && finePointer) {
+		let frameRequest = 0;
+		let last: PointerEvent | null = null;
+
+		const apply = () => {
+			frameRequest = 0;
+			if (!last) return;
+
+			const box = frame.getBoundingClientRect();
+			const px = (last.clientX - box.left) / box.width - 0.5;
+			const py = (last.clientY - box.top) / box.height - 0.5;
+			frame.style.setProperty('--px', px.toFixed(3));
+			frame.style.setProperty('--py', py.toFixed(3));
+
+			// The compass needle points at the cursor. Measure the dial, not the
+			// needle: the needle's own box rotates as it turns.
+			const dial = compass.getBoundingClientRect();
+			const angle =
+				(Math.atan2(
+					last.clientY - (dial.top + dial.height / 2),
+					last.clientX - (dial.left + dial.width / 2),
+				) *
+					180) /
+					Math.PI +
+				90;
+			needle.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+		};
+
+		frame.addEventListener('pointermove', (event) => {
+			if (event.pointerType !== 'mouse') return;
+			last = event;
+			if (!frameRequest) frameRequest = requestAnimationFrame(apply);
+		});
+
+		frame.addEventListener('pointerleave', () => {
+			last = null;
+			if (frameRequest) {
+				cancelAnimationFrame(frameRequest);
+				frameRequest = 0;
+			}
+			frame.style.setProperty('--px', '0');
+			frame.style.setProperty('--py', '0');
+			needle.style.transform = 'rotate(0deg)';
+		});
+	}
+</script>
